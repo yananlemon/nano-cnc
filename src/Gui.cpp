@@ -3,6 +3,7 @@
 #include "CncController.h"
 #include <string>
 #include <math.h>
+#ifdef _WIN32
 #include <windows.h>
 #include <commdlg.h>
 
@@ -26,6 +27,28 @@ std::string OpenFileDialog() {
     }
     return "";
 }
+#elif defined(__APPLE__)
+#include <stdio.h>
+
+std::string OpenFileDialog() {
+    char buffer[1024];
+    std::string result = "";
+    FILE* pipe = popen("osascript -e 'POSIX path of (choose file with prompt \"Select G-Code File\")'", "r");
+    if (!pipe) return "";
+    while (fgets(buffer, sizeof(buffer), pipe) != NULL) {
+        result += buffer;
+    }
+    pclose(pipe);
+    if (!result.empty() && result[result.length()-1] == '\n') {
+        result.erase(result.length()-1);
+    }
+    return result;
+}
+#else
+std::string OpenFileDialog() {
+    return "";
+}
+#endif
 
 namespace Gui {
 

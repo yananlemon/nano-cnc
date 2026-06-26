@@ -51,6 +51,20 @@ bool CncController::Connect(const std::string& port, int baudrate) {
         
         m_connected = m_serial.isOpen();
         if (m_connected) {
+            // Assert DTR/RTS to trigger hardware reset on Arduino-based boards
+            m_serial.setDTR(true);
+            m_serial.setRTS(true);
+            
+            // Sleep briefly to let the hardware reset take effect
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+
+            // Send GRBL Soft Reset (Ctrl+X) as a fallback software reset
+            uint8_t reset_cmd = 0x18;
+            m_serial.write(&reset_cmd, 1);
+            
+            // Give it a moment to process the soft reset before sending wake-up
+            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+
             // Send wake-up sequence; IoThread handles the rest
             m_serial.write("\r\n\r\n");
             m_state.status = "Connecting";
@@ -269,12 +283,12 @@ void CncController::Frame() {
     
     // Send 5 points (bounding box) using safe speed or G0
     // Using G0 for quick framing, absolutely NO Z commands!
-    m_priority_queue.push("G90\n");
-    m_priority_queue.push("G0 X" + std::to_string(m_min_x) + " Y" + std::to_string(m_min_y) + "\n");
-    m_priority_queue.push("G0 X" + std::to_string(m_max_x) + " Y" + std::to_string(m_min_y) + "\n");
-    m_priority_queue.push("G0 X" + std::to_string(m_max_x) + " Y" + std::to_string(m_max_y) + "\n");
-    m_priority_queue.push("G0 X" + std::to_string(m_min_x) + " Y" + std::to_string(m_max_y) + "\n");
-    m_priority_queue.push("G0 X" + std::to_string(m_min_x) + " Y" + std::to_string(m_min_y) + "\n");
+    m_priority_queue.push("G90\r\n");
+    m_priority_queue.push("G0 X" + std::to_string(m_min_x) + " Y" + std::to_string(m_min_y) + "\r\n");
+    m_priority_queue.push("G0 X" + std::to_string(m_max_x) + " Y" + std::to_string(m_min_y) + "\r\n");
+    m_priority_queue.push("G0 X" + std::to_string(m_max_x) + " Y" + std::to_string(m_max_y) + "\r\n");
+    m_priority_queue.push("G0 X" + std::to_string(m_min_x) + " Y" + std::to_string(m_max_y) + "\r\n");
+    m_priority_queue.push("G0 X" + std::to_string(m_min_x) + " Y" + std::to_string(m_min_y) + "\r\n");
 }
 
 void CncController::StartJob() {
@@ -681,15 +695,25 @@ void CncController::DiagThread() {
     setStep(0, DiagStep::Running, "\xe6\xad\xa3\xe5\x9c\xa8\xe6\x89\xab\xe6\x8f\x8f..."); // 姝ｅ湪鎵弿...
     std::this_thread::sleep_for(std::chrono::milliseconds(300));
 
-    auto all_ports = serial::list_ports();
+    auto raw_ports = serial::list_ports();
+    std::vector<serial::PortInfo> all_ports;
+    for (auto& p : raw_ports) {
+        if (p.port.find("Bluetooth") != std::string::npos ||
+            p.port.find("debug-console") != std::string::npos ||
+            p.port.find("wlan-debug") != std::string::npos) {
+            continue;
+        }
+        all_ports.push_back(p);
+    }
+    
     if (all_ports.empty()) {
         std::string missing_driver_msg = CheckForMissingDriverDevices();
         if (!missing_driver_msg.empty()) {
             setStep(0, DiagStep::Fail, "\xe5\x8f\x91\xe7\x8e\xb0\xe7\xa1\xac\xe4\xbb\xb6\xef\xbc\x8c\xe7\xbc\xba\xe5\xa4\xb1\xe9\xa9\xb1\xe5\x8a\xa8"); // 发现硬件，缺失驱动
             finish(false, missing_driver_msg);
         } else {
-            setStep(0, DiagStep::Fail, "\xe6\x9c\xaa\xe6\xa3\x80\xe6\xb5\x8b\xe5\x88\xb0\xe4\xb8\xbb\xe6\x9d\xbf\xe8\xae\xbe\xe5\xa4\x87"); // 未检测到主板设备
-            finish(false, "\xe6\x9c\xaa\xe6\xa3\x80\xe6\xb5\x8b\xe5\x88\xb0 USB \xe4\xb8\xb2\xe5\x8f\xa3\xe8\xae\xbe\xe5\xa4\x87\xe3\x80\x82\xe8\xaf\xb7\xe6\xa3\x80\xe6\x9f\xa5 USB \xe7\xba\xbf\xe6\x98\xaf\xe5\x90\xa6\xe6\x8f\x92\xe7\xb4\xa7\xef\xbc\x8c\xe6\x88\x96\xe5\xb0\x9d\xe8\xaf\x95\xe6\x9b\xb4\xe6\x8d\xa2\xe6\x95\xb0\xe6\x8d\xae\xe7\xba\xbf\xe3\x80\x82"); // 未检测到 USB 串口设备。请检查 USB 线是否插紧，或尝试更换数据线。
+            setStep(0, DiagStep::Fail, "\xe6\x9c\xaa\xe6\x89\xbe\xe5\x88\xb0\xe6\x9c\x89\xe6\x95\x88\xe4\xb8\xb2\xe5\x8f\xa3"); // 未找到有效串口
+            finish(false, "\xe6\x9c\xaa\xe6\xa3\x80\xe6\xb5\x8b\xe5\x88\xb0 USB \xe7\xba\xbf\xe8\xbf\x9e\xe6\x8e\xa5\xe3\x80\x82\n\xe8\xaf\xb7\xe6\xa3\x80\xe6\x9f\xa5\xef\xbc\x9a\n1. USB \xe7\xba\xbf\xe6\x98\xaf\xe5\x90\xa6\xe6\x8f\x92\xe7\xb4\xa7\xef\xbc\x9b\n2. \xe6\x9c\xba\xe5\x99\xa8\xe7\x94\xb5\xe6\xba\x90\xe6\x98\xaf\xe5\x90\xa6\xe5\xb7\xb2\xe6\x89\x93\xe5\xbc\x80\xef\xbc\x9b\n3. Mac \xe7\x94\xa8\xe6\x88\xb7\xe5\x8f\xaf\xe8\x83\xbd\xe9\x9c\x80\xe8\xa6\x81\xe5\xae\x89\xe8\xa3\x85 CH340 \xe9\xa9\xb1\xe5\x8a\xa8\xe3\x80\x82"); // 未检测到 USB 线连接。请检查：1. USB 线是否插紧；2. 机器电源是否已打开；3. Mac 用户可能需要安装 CH340 驱动。
         }
         return;
     }
@@ -706,18 +730,25 @@ void CncController::DiagThread() {
 
     // ---- Step 2: Check drivers (VID/PID whitelist) ----
     setStep(1, DiagStep::Running, "\xe6\xad\xa3\xe5\x9c\xa8\xe6\xa3\x80\xe6\x9f\xa5..."); // 姝ｅ湪妫€鏌�...
+    setStep(1, DiagStep::Running, "\xe6\xad\xa3\xe5\x9c\xa8\xe6\xa3\x80\xe6\x9f\xa5..."); // 姝ｅ湪妫€鏌...
     std::this_thread::sleep_for(std::chrono::milliseconds(300));
 
     // Filter to known CNC chips
     std::vector<serial::PortInfo> cnc_ports;
     for (auto& p : all_ports) {
-        if (IsCncChip(p.hardware_id)) cnc_ports.push_back(p);
+        if (IsCncChip(p.hardware_id) || 
+            p.port.find("usbserial") != std::string::npos ||
+            p.port.find("usbmodem") != std::string::npos ||
+            p.port.find("ttyUSB") != std::string::npos ||
+            p.port.find("ttyACM") != std::string::npos) {
+            cnc_ports.push_back(p);
+        }
     }
 
     if (cnc_ports.empty()) {
-        // No recognized chips 鈥� try all ports as fallback
+        // No recognized chips - try all ports as fallback
         setStep(1, DiagStep::OK, 
-            "\xe6\x9c\xaa\xe8\xaf\x86\xe5\x88\xab\xe5\xb8\xb8\xe8\xa7\x81\xe8\x8a\xaf\xe7\x89\x87\xef\xbc\x8c\xe5\xb0\x86\xe6\xb5\x8b\xe8\xaf\x95\xe6\x89\x80\xe6\x9c\x89\xe7\xab\xaf\xe5\x8f\xa3", // 鏈�瘑鍒�父瑙佽姱鐗囷紝灏嗘祴璇曟墍鏈夌�鍙�
+            "\xe6\x9c\xaa\xe5\x8f\x91\xe7\x8e\xb0\xe5\xb8\xb8\xe8\xa7\x81 CNC \xe8\x8a\xaf\xe7\x89\x87\xef\xbc\x8c\xe5\xb0\x86\xe6\xb5\x8b\xe8\xaf\x95\xe6\x89\x80\xe6\x9c\x89\xe7\xab\xaf\xe5\x8f\xa3", // 未发现常见 CNC 芯片，将测试所有端口
             "");
         cnc_ports = all_ports;
     } else {
@@ -742,30 +773,43 @@ void CncController::DiagThread() {
             test_serial.open();
         } catch (std::exception&) {
             setStep(2, DiagStep::Fail, 
-                candidate.port + " \xe8\xa2\xab\xe5\x8d\xa0\xe7\x94\xa8"); // 琚�崰鐢�
+                candidate.port + " \xe8\xa2\xab\xe5\x8d\xa0\xe7\x94\xa8"); // 琚崰鐢
             finish(false, 
-                "\xe7\xab\xaf\xe5\x8f\xa3 " + candidate.port + " \xe6\xad\xa3\xe5\x9c\xa8\xe8\xa2\xab\xe5\x85\xb6\xe4\xbb\x96\xe8\xbd\xaf\xe4\xbb\xb6\xe5\x8d\xa0\xe7\x94\xa8\xe3\x80\x82\n\xe8\xaf\xb7\xe5\x85\xb3\xe9\x97\xad Candle\xe3\x80\x81LaserGRBL \xe7\xad\x89\xe8\xbd\xaf\xe4\xbb\xb6\xe5\x90\x8e\xe9\x87\x8d\xe8\xaf\x95\xe3\x80\x82"); // 绔�彛 COMx 姝ｅ湪琚�叾浠栬蒋浠跺崰鐢ㄣ€�
+                "\xe7\xab\xaf\xe5\x8f\xa3 " + candidate.port + " \xe6\xad\xa3\xe5\x9c\xa8\xe8\xa2\xab\xe5\x85\xb6\xe4\xbb\x96\xe8\xbd\xaf\xe4\xbb\xb6\xe5\x8d\xa0\xe7\x94\xa8\xe3\x80\x82\n\xe8\xaf\xb7\xe5\x85\xb3\xe9\x97\xad Candle\xe3\x80\x81LaserGRBL \xe7\xad\x89\xe8\xbd\xaf\xe4\xbb\xb6\xe5\x90\x8e\xe9\x87\x8d\xe8\xaf\x95\xe3\x80\x82"); // 绔彛 COMx 姝ｅ湪琚叾浠栬蒋浠跺崰鐢ㄣ€
             return;
         }
 
         if (!test_serial.isOpen()) {
             setStep(2, DiagStep::Fail, candidate.port + " \xe6\x97\xa0\xe6\xb3\x95\xe6\x89\x93\xe5\xbc\x80"); // 鏃犳硶鎵撳紑
-            finish(false, "\xe6\x97\xa0\xe6\xb3\x95\xe6\x89\x93\xe5\xbc\x80\xe7\xab\xaf\xe5\x8f\xa3 " + candidate.port); // 鏃犳硶鎵撳紑绔�彛
+            finish(false, "\xe6\x97\xa0\xe6\xb3\x95\xe6\x89\x93\xe5\xbc\x80\xe7\xab\xaf\xe5\x8f\xa3 " + candidate.port); // 鏃犳硶鎵撳紑绔彛
             return;
         }
 
-        setStep(2, DiagStep::OK, "\xe7\xab\xaf\xe5\x8f\xa3\xe7\xa9\xba\xe9\x97\xb2"); // 绔�彛绌洪棽
+        setStep(2, DiagStep::OK, "\xe7\xab\xaf\xe5\x8f\xa3\xe7\xa9\xba\xe9\x97\xb2"); // 绔彛绌洪棽
         std::this_thread::sleep_for(std::chrono::milliseconds(200));
 
         // Step 4: Communication handshake
         int bauds[] = { 115200, 9600 };
         for (int baud : bauds) {
             setStep(3, DiagStep::Running,
-                "\xe6\xb3\xa2\xe7\x89\xb9\xe7\x8e\x87 " + std::to_string(baud) + " \xe6\xad\xa3\xe5\x9c\xa8\xe7\xad\x89\xe5\xbe\x85\xe5\x93\x8d\xe5\xba\x94..."); // 娉㈢壒鐜� N 姝ｅ湪绛夊緟鍝嶅簲...
+                "\xe6\xb3\xa2\xe7\x89\xb9\xe7\x8e\x87 " + std::to_string(baud) + " \xe6\xad\xa3\xe5\x9c\xa8\xe7\xad\x89\xe5\xbe\x85\xe5\x93\x8d\xe5\xba\x94..."); // 娉㈢壒鐜 N 姝ｅ湪绛夊緟鍝嶅簲...
 
             test_serial.setBaudrate(baud);
             test_serial.flushInput();
             test_serial.flushOutput();
+
+            // Hardware reset for Arduino-based boards
+            test_serial.setDTR(true);
+            test_serial.setRTS(true);
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+            test_serial.setDTR(false);
+            test_serial.setRTS(false);
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+
+            // Soft reset (Ctrl+X)
+            uint8_t reset_cmd = 0x18;
+            test_serial.write(&reset_cmd, 1);
+            std::this_thread::sleep_for(std::chrono::milliseconds(50));
 
             // Send wake-up
             test_serial.write("\r\n\r\n");
@@ -827,7 +871,7 @@ void CncController::DiagThread() {
                 setStep(3, DiagStep::OK,
                     ver + "  " + std::to_string(baud));
                 finish(true,
-                    "\xe8\xaf\x8a\xe6\x96\xad\xe5\xae\x8c\xe6\x88\x90\xef\xbc\x9a\xe4\xb8\x80\xe5\x88\x87\xe6\xad\xa3\xe5\xb8\xb8\xef\xbc\x8c\xe5\x8f\xaf\xe4\xbb\xa5\xe8\xbf\x9e\xe6\x8e\xa5\xe3\x80\x82", // 璇婃柇瀹屾垚锛氫竴鍒囨�甯革紝鍙�互杩炴帴銆�
+                    "\xe8\xaf\x8a\xe6\x96\xad\xe5\xae\x8c\xe6\x88\x90\xef\xbc\x9a\xe4\xb8\x80\xe5\x88\x87\xe6\xad\xa3\xe5\xb8\xb8\xef\xbc\x8c\xe5\x8f\xaf\xe4\xbb\xa5\xe8\xbf\x9e\xe6\x8e\xa5\xe3\x80\x82", // 璇婃柇瀹屾垚锛氫竴鍒囨甯革紝鍙互杩炴帴銆
                     candidate.port, baud);
                 return;
             }
@@ -848,9 +892,9 @@ void CncController::DiagThread() {
     }
 
     // All ports exhausted
-    setStep(3, DiagStep::Fail, "\xe8\xae\xbe\xe5\xa4\x87\xe6\x9c\xaa\xe5\x93\x8d\xe5\xba\x94"); // 璁惧�鏈�搷搴�
+    setStep(3, DiagStep::Fail, "\xe4\xb8\xbb\xe6\x9d\xbf\xe6\x8b\x92\xe7\xbb\x9d\xe6\xb2\x9f\xe9\x80\x9a"); // 主板拒绝沟通
     finish(false,
-        "\xe5\xb7\xb2\xe8\xbf\x9e\xe6\x8e\xa5\xe5\x88\xb0\xe8\xae\xbe\xe5\xa4\x87\xe9\x80\x9a\xe9\x81\x93\xef\xbc\x8c\xe4\xbd\x86\xe6\x9c\xba\xe5\x99\xa8\xe6\x9c\xaa\xe5\x93\x8d\xe5\xba\x94\xe3\x80\x82\n\xe8\xaf\xb7\xe6\xa3\x80\xe6\x9f\xa5\xe6\x9c\xba\xe5\x99\xa8\xe4\xb8\xbb\xe6\x9d\xbf\xe6\x98\xaf\xe5\x90\xa6\xe5\xb7\xb2\xe9\x80\x9a\xe7\x94\xb5\xe5\xbc\x80\xe6\x9c\xba\xe3\x80\x82"); // 宸茶繛鎺ュ埌璁惧�閫氶亾锛屼絾鏈哄櫒鏈�搷搴斻€傝�妫€鏌ユ満鍣ㄤ富鏉挎槸鍚﹀凡閫氱數寮€鏈恒€�
+        "\xe5\xb7\xb2\xe6\x89\x93\xe5\xbc\x80\xe7\xab\xaf\xe5\x8f\xa3\xef\xbc\x8c\xe4\xbd\x86\xe5\xae\x8c\xe6\x95\xb4\xe5\x94\xa4\xe9\x86\x92\xe5\x90\x8e\xe6\x9c\xba\xe5\x99\xa8\xe4\xbe\x9d\xe7\x84\xb6\xe6\x97\xa0\xe5\x93\x8d\xe5\xba\x94\xe3\x80\x82\n\xe8\xaf\xb7\xe6\x8e\x92\xe6\x9f\xa5\xef\xbc\x9a\n1. \xe6\x82\xa8\xe7\x9a\x84 USB \xe7\xba\xbf\xe5\x8f\xaf\xe8\x83\xbd\xe5\x86\x85\xe9\x83\xa8\xe6\x96\xad\xe7\xba\xbf\xe6\x88\x96\xe4\xbb\x85\xe8\x83\xbd\xe5\x85\x85\xe7\x94\xb5\xef\xbc\x9b\n2. \xe9\x9b\x95\xe5\x88\xbb\xe6\x9c\xba\xe4\xb8\xbb\xe6\x9d\xbf\xe7\x9a\x84\xe5\x9b\xba\xe4\xbb\xb6\xe5\xb7\xb2\xe8\xa2\xab\xe6\x93\xa6\xe9\x99\xa4\xe6\x88\x96\xe4\xb8\xbb\xe6\x9d\xbf\xe5\xb7\xb2\xe6\x8d\x9f\xe5\x9d\x8f\xe3\x80\x82"); // 已打开端口，但完整唤醒后机器依然无响应。请排查：1. 您的 USB 线可能内部断线或仅能充电；2. 雕刻机主板的固件已被擦除或主板已损坏。
 }
 
 #ifdef _WIN32

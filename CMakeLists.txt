@@ -59,8 +59,7 @@ if (NOT SRC_FILES)
     file(WRITE ${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp "int main() { return 0; }")
     set(SRC_FILES "src/main.cpp")
 endif()
-
-add_executable(NanoCNC WIN32 ${SRC_FILES})
+add_executable(NanoCNC WIN32 MACOSX_BUNDLE ${SRC_FILES})
 
 # Include directories
 target_include_directories(NanoCNC PRIVATE 
@@ -74,7 +73,7 @@ target_include_directories(NanoCNC PRIVATE
 if(WIN32)
     target_link_libraries(NanoCNC PRIVATE imgui glfw serial setupapi)
 elseif(APPLE)
-    target_link_libraries(NanoCNC PRIVATE imgui glfw serial "-framework IOKit" "-framework CoreFoundation")
+    target_link_libraries(NanoCNC PRIVATE imgui glfw serial "-framework IOKit" "-framework CoreFoundation" "-framework OpenGL")
 else()
     target_link_libraries(NanoCNC PRIVATE imgui glfw serial)
 endif()

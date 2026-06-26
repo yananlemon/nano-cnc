@@ -155,6 +155,23 @@ int main(int, char**)
     } else {
         Gui::g_font_huge = io.Fonts->AddFontDefault();
     }
+#elif defined(__APPLE__)
+    FILE* f = fopen("/System/Library/Fonts/STHeiti Light.ttc", "rb");
+    if (f) {
+        fclose(f);
+        Gui::g_font_normal = io.Fonts->AddFontFromFileTTF("/System/Library/Fonts/STHeiti Light.ttc", 16.0f, &font_cfg, io.Fonts->GetGlyphRangesChineseFull());
+        Gui::g_font_huge = io.Fonts->AddFontFromFileTTF("/System/Library/Fonts/STHeiti Light.ttc", 72.0f, &font_cfg, io.Fonts->GetGlyphRangesDefault());
+    } else {
+        f = fopen("/System/Library/Fonts/Hiragino Sans GB.ttc", "rb");
+        if (f) {
+            fclose(f);
+            Gui::g_font_normal = io.Fonts->AddFontFromFileTTF("/System/Library/Fonts/Hiragino Sans GB.ttc", 16.0f, &font_cfg, io.Fonts->GetGlyphRangesChineseFull());
+            Gui::g_font_huge = io.Fonts->AddFontFromFileTTF("/System/Library/Fonts/Hiragino Sans GB.ttc", 72.0f, &font_cfg, io.Fonts->GetGlyphRangesDefault());
+        } else {
+            Gui::g_font_normal = io.Fonts->AddFontDefault();
+            Gui::g_font_huge = io.Fonts->AddFontDefault();
+        }
+    }
 #else
     Gui::g_font_normal = io.Fonts->AddFontDefault();
     Gui::g_font_huge = io.Fonts->AddFontDefault();
