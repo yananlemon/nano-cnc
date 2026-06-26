@@ -1,0 +1,13 @@
+E:/personal-code-new-os/nano-cnc/build/CMakeFiles/imgui.dir
+E:/personal-code-new-os/nano-cnc/build/CMakeFiles/NanoCNC.dir
+E:/personal-code-new-os/nano-cnc/build/CMakeFiles/edit_cache.dir
+E:/personal-code-new-os/nano-cnc/build/CMakeFiles/rebuild_cache.dir
+E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/CMakeFiles/edit_cache.dir
+E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/CMakeFiles/rebuild_cache.dir
+E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src/CMakeFiles/glfw.dir
+E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src/CMakeFiles/update_mappings.dir
+E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src/CMakeFiles/edit_cache.dir
+E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src/CMakeFiles/rebuild_cache.dir
+E:/personal-code-new-os/nano-cnc/build/thirdparty/serial/CMakeFiles/serial.dir
+E:/personal-code-new-os/nano-cnc/build/thirdparty/serial/CMakeFiles/edit_cache.dir
+E:/personal-code-new-os/nano-cnc/build/thirdparty/serial/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,212 @@
+[
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe  @CMakeFiles/imgui.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\imgui.dir\\thirdparty\\imgui\\imgui.cpp.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\imgui\\imgui.cpp",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/imgui/imgui.cpp",
+  "output": "CMakeFiles/imgui.dir/thirdparty/imgui/imgui.cpp.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe  @CMakeFiles/imgui.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\imgui.dir\\thirdparty\\imgui\\imgui_demo.cpp.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\imgui\\imgui_demo.cpp",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/imgui/imgui_demo.cpp",
+  "output": "CMakeFiles/imgui.dir/thirdparty/imgui/imgui_demo.cpp.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe  @CMakeFiles/imgui.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\imgui.dir\\thirdparty\\imgui\\imgui_draw.cpp.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\imgui\\imgui_draw.cpp",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/imgui/imgui_draw.cpp",
+  "output": "CMakeFiles/imgui.dir/thirdparty/imgui/imgui_draw.cpp.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe  @CMakeFiles/imgui.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\imgui.dir\\thirdparty\\imgui\\imgui_tables.cpp.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\imgui\\imgui_tables.cpp",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/imgui/imgui_tables.cpp",
+  "output": "CMakeFiles/imgui.dir/thirdparty/imgui/imgui_tables.cpp.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe  @CMakeFiles/imgui.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\imgui.dir\\thirdparty\\imgui\\imgui_widgets.cpp.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\imgui\\imgui_widgets.cpp",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/imgui/imgui_widgets.cpp",
+  "output": "CMakeFiles/imgui.dir/thirdparty/imgui/imgui_widgets.cpp.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe  @CMakeFiles/imgui.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\imgui.dir\\thirdparty\\imgui\\backends\\imgui_impl_glfw.cpp.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\imgui\\backends\\imgui_impl_glfw.cpp",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/imgui/backends/imgui_impl_glfw.cpp",
+  "output": "CMakeFiles/imgui.dir/thirdparty/imgui/backends/imgui_impl_glfw.cpp.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe  @CMakeFiles/imgui.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\imgui.dir\\thirdparty\\imgui\\backends\\imgui_sw.cpp.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\imgui\\backends\\imgui_sw.cpp",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/imgui/backends/imgui_sw.cpp",
+  "output": "CMakeFiles/imgui.dir/thirdparty/imgui/backends/imgui_sw.cpp.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe  @CMakeFiles/imgui.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\imgui.dir\\thirdparty\\imgui\\backends\\imgui_impl_opengl3.cpp.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\imgui\\backends\\imgui_impl_opengl3.cpp",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/imgui/backends/imgui_impl_opengl3.cpp",
+  "output": "CMakeFiles/imgui.dir/thirdparty/imgui/backends/imgui_impl_opengl3.cpp.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe  @CMakeFiles/NanoCNC.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\NanoCNC.dir\\src\\CncController.cpp.obj -c E:\\personal-code-new-os\\nano-cnc\\src\\CncController.cpp",
+  "file": "E:/personal-code-new-os/nano-cnc/src/CncController.cpp",
+  "output": "CMakeFiles/NanoCNC.dir/src/CncController.cpp.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe  @CMakeFiles/NanoCNC.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\NanoCNC.dir\\src\\Gui.cpp.obj -c E:\\personal-code-new-os\\nano-cnc\\src\\Gui.cpp",
+  "file": "E:/personal-code-new-os/nano-cnc/src/Gui.cpp",
+  "output": "CMakeFiles/NanoCNC.dir/src/Gui.cpp.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe  @CMakeFiles/NanoCNC.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\NanoCNC.dir\\src\\main.cpp.obj -c E:\\personal-code-new-os\\nano-cnc\\src\\main.cpp",
+  "file": "E:/personal-code-new-os/nano-cnc/src/main.cpp",
+  "output": "CMakeFiles/NanoCNC.dir/src/main.cpp.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\context.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\context.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/context.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/context.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\init.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\init.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/init.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/init.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\input.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\input.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/input.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/input.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\monitor.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\monitor.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/monitor.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/monitor.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\platform.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\platform.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/platform.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/platform.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\vulkan.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\vulkan.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/vulkan.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/vulkan.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\window.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\window.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/window.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/window.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\egl_context.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\egl_context.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/egl_context.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/egl_context.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\osmesa_context.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\osmesa_context.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/osmesa_context.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/osmesa_context.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\null_init.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\null_init.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/null_init.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/null_init.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\null_monitor.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\null_monitor.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/null_monitor.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/null_monitor.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\null_window.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\null_window.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/null_window.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/null_window.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\null_joystick.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\null_joystick.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/null_joystick.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/null_joystick.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\win32_module.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\win32_module.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/win32_module.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/win32_module.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\win32_time.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\win32_time.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/win32_time.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/win32_time.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\win32_thread.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\win32_thread.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/win32_thread.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/win32_thread.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\win32_init.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\win32_init.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/win32_init.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/win32_init.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\win32_joystick.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\win32_joystick.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/win32_joystick.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/win32_joystick.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\win32_monitor.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\win32_monitor.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/win32_monitor.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/win32_monitor.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\win32_window.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\win32_window.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/win32_window.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/win32_window.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src",
+  "command": "C:\\msys64\\mingw64\\bin\\cc.exe -DUNICODE -D_GLFW_WIN32 -D_UNICODE @CMakeFiles/glfw.dir/includes_C.rsp -std=c99 -Wall -o CMakeFiles\\glfw.dir\\wgl_context.c.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\glfw\\src\\wgl_context.c",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/glfw/src/wgl_context.c",
+  "output": "thirdparty/glfw/src/CMakeFiles/glfw.dir/wgl_context.c.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/serial",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe  @CMakeFiles/serial.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\serial.dir\\src\\serial.cc.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\serial\\src\\serial.cc",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/serial/src/serial.cc",
+  "output": "thirdparty/serial/CMakeFiles/serial.dir/src/serial.cc.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/serial",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe  @CMakeFiles/serial.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\serial.dir\\src\\impl\\win.cc.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\serial\\src\\impl\\win.cc",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/serial/src/impl/win.cc",
+  "output": "thirdparty/serial/CMakeFiles/serial.dir/src/impl/win.cc.obj"
+},
+{
+  "directory": "E:/personal-code-new-os/nano-cnc/build/thirdparty/serial",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe  @CMakeFiles/serial.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles\\serial.dir\\src\\impl\\list_ports\\list_ports_win.cc.obj -c E:\\personal-code-new-os\\nano-cnc\\thirdparty\\serial\\src\\impl\\list_ports\\list_ports_win.cc",
+  "file": "E:/personal-code-new-os/nano-cnc/thirdparty/serial/src/impl/list_ports/list_ports_win.cc",
+  "output": "thirdparty/serial/CMakeFiles/serial.dir/src/impl/list_ports/list_ports_win.cc.obj"
+}
+]

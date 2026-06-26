@@ -1,0 +1,2 @@
+C:\msys64\mingw64\bin\ar.exe qc libimgui.a CMakeFiles/imgui.dir/thirdparty/imgui/imgui.cpp.obj CMakeFiles/imgui.dir/thirdparty/imgui/imgui_demo.cpp.obj CMakeFiles/imgui.dir/thirdparty/imgui/imgui_draw.cpp.obj CMakeFiles/imgui.dir/thirdparty/imgui/imgui_tables.cpp.obj CMakeFiles/imgui.dir/thirdparty/imgui/imgui_widgets.cpp.obj CMakeFiles/imgui.dir/thirdparty/imgui/backends/imgui_impl_glfw.cpp.obj CMakeFiles/imgui.dir/thirdparty/imgui/backends/imgui_sw.cpp.obj CMakeFiles/imgui.dir/thirdparty/imgui/backends/imgui_impl_opengl3.cpp.obj
+C:\msys64\mingw64\bin\ranlib.exe libimgui.a

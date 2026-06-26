@@ -1,0 +1,10 @@
+{
+	"InstallScripts" : 
+	[
+		"E:/personal-code-new-os/nano-cnc/build/cmake_install.cmake",
+		"E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/cmake_install.cmake",
+		"E:/personal-code-new-os/nano-cnc/build/thirdparty/glfw/src/cmake_install.cmake",
+		"E:/personal-code-new-os/nano-cnc/build/thirdparty/serial/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
